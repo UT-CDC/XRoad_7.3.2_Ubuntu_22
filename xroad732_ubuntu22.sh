@@ -1,6 +1,6 @@
 #!/bin/bash
 
-REPO_URL="https://juanaristizabal@dev.azure.com/juanaristizabal/x-road_colombia_7.3.2_Ubuntu22/_git/x-road_colombia_7.3.2_Ubuntu22"
+REPO_URL="https://github.com/UT-CDC/XRoad_7.3.2_Ubuntu_22/releases/download/mirror-main-41eca2a/ubuntu22.04.zip"
 CLONE_DIR="x-road_colombia_7.3.2_Ubuntu22"
 DEST_FILE="/home/ubuntu/ubuntu22.04.zip"
 
@@ -105,16 +105,27 @@ else
 fi
 echo "--------------------------------------------"
 
-if git ls-remote "$REPO_URL" &>/dev/null; then
- github=200
- echo "✅ Conexión repositorio X-Road OK"
+#if git ls-remote "$REPO_URL" &>/dev/null; then
+# github=200
+# echo "✅ Conexión repositorio X-Road OK"
+#else
+#   github=0
+# echo "❌ No se tiene acceso al repositorio de X-Road"
+# echo -e "\n"
+# exit 1
+#fi
+#echo "--------------------------------------------"
+
+github=$(wget --inet4-only --spider -S --timeout=5 "$REPO_URL" 2>&1 |grep "HTTP/" | awk '{print $2}' | grep 200)
+if [ "$github" == "200" ]; then
+  echo "✅ Conexión repositorio X-Road OK"
 else
-   github=0
- echo "❌ No se tiene acceso al repositorio de X-Road"
- echo -e "\n"
- exit 1
+  echo "No se tiene acceso al repositorio de X-Road"
 fi
 echo "--------------------------------------------"
+
+
+
 sleep 2; echo -e "\n"
 
 value=("$tln1" "$tln2" "$tln3" "$tln4" "$tln5" "$tln6" "$tln7" "$tln8")
@@ -170,29 +181,14 @@ echo "======================================="
 sleep 2; echo -e "\n"
 cd /home/ubuntu
 
-echo "=== Clonando repositorio ==="
-git clone "$REPO_URL"
-
+echo "=== Descarga repositorio wget==="
+wget -P /home/ubuntu/ "$REPO_URL" 
+echo "✅ Descarga completada...."
 sleep 2; echo -e "\n"
 
-echo "=== Moviendo ubuntu22.04.zip a /home/ubuntu/ ==="
-if [ -f "$CLONE_DIR/ubuntu22.04.zip" ]; then
-    sudo mv "$CLONE_DIR/ubuntu22.04.zip" "$DEST_FILE"
-    echo "Archivo movido a $DEST_FILE"
-else
-    echo "ERROR: No se encontró $CLONE_DIR/ubuntu22.04.zip"
-    exit 1
-fi
-
-#echo "=== Limpieza ==="
-rm -rf "$CLONE_DIR"
-
-echo "✅ Transferencia completada...."
-sleep 2; echo -e "\n"
 
 echo "📂 Descomprimiendo ubuntu22.04.zip..."
-cd /home/ubuntu
-unzip ubuntu22.04.zip
+unzip /home/ubuntu/ubuntu22.04.zip -d /home/ubuntu/ 
 
 # Comprobamos que el directorio existe después de descomprimir
 if [ ! -d "/home/ubuntu/ubuntu22.04" ]; then
@@ -201,7 +197,6 @@ if [ ! -d "/home/ubuntu/ubuntu22.04" ]; then
 fi
 
 
-#unzip /home/ubuntu22.04.zip -d /home/ubuntu/
 sleep 2; echo -e "\n"
 
 echo "🔒 Ajustando permisos..."
