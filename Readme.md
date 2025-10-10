@@ -31,7 +31,12 @@ El script valida automáticamente la conectividad a los siguientes servicios:
 ### 1. Descargar el Script
 ```bash
 # Descargar el script de instalación
-wget https://ruta-del-script/xroad732_ubuntu22.sh
+git clone https://github.com/UT-CDC/XRoad_7.3.2_Ubuntu_22.git
+
+entrar en la carpeta "XRoad_7.3.2_Ubuntu_22"
+cd XRoad_7.3.2_Ubuntu_22
+
+adjudicar permisos de ejecución
 chmod +x xroad732_ubuntu22.sh
 ```
 
