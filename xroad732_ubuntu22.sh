@@ -287,7 +287,7 @@ sleep 2; echo -e "\n"
 echo "==============================="
 echo "=     Verificando puertos     ="
 echo "==============================="
-sleep 60; echo -e "\n"
+sleep 15; echo -e "\n"
 ss -tnpl | grep -E '4000|80|443|5500|5577'
 sleep 2; echo -e "\n"
 
