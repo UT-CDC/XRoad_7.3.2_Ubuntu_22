@@ -161,14 +161,28 @@ sleep 2; echo -e "\n"
 ntpq -p
 sleep 2; echo -e "\n"
 
+#!/bin/bash
+
 echo "=============================="
 echo "=     Cambio de Hostname     ="
 echo "=============================="
-sleep 2; echo -e "\n"
-hostnamectl set-hostname xroadsec
-hostnamectl | grep -i hostname
-sleep 2; echo -e "\n"
+sleep 1; echo -e "\n"
 
+# Pedir el nuevo hostname
+read -p "Ingrese el nuevo hostname: " NEW_HOSTNAME
+
+# Confirmar la entrada
+echo -e "\nCambiando hostname a: $NEW_HOSTNAME ..."
+sleep 1
+
+# Aplicar el cambio
+sudo hostnamectl set-hostname "$NEW_HOSTNAME"
+
+# Mostrar resultado
+echo -e "\nHostname actualizado:"
+hostnamectl | grep -i hostname
+
+sleep 2; echo -e "\n"
 echo "===================================="
 echo "=     Instalando paquete unzip     ="
 echo "===================================="
